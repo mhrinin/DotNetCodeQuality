@@ -38,7 +38,7 @@
       <Output TaskParameter="TargetOutputs" ItemName="_AnalyzerAssembly" />
     </MSBuild>
     <ItemGroup>
-      <TfmSpecificPackageFile Include="@(_AnalyzerAssembly)" PackagePath="analyzers\dotnet\cs\" />
+      <TfmSpecificPackageFile Include="@(_AnalyzerAssembly)" PackagePath="analyzers/dotnet/cs" />
     </ItemGroup>
   </Target>
 

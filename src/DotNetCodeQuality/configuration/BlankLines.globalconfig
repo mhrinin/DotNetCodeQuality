@@ -1,0 +1,4 @@
+is_global = true
+global_level = 100
+
+dotnet_diagnostic.DCQ0001.severity = warning

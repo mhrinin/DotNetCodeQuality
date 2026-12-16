@@ -142,6 +142,26 @@ public sealed class BuildBehaviourTests(PackageFixture fixture)
     }
 
     [Fact]
+    public async Task BlankLines_OffByDefault()
+    {
+        var result = await new ProjectBuilder(fixture).WithSource("Program.cs", CleanProgram).BuildAsync();
+
+        Assert.False(result.Has("DCQ0001"), result.Output);
+    }
+
+    [Fact]
+    public async Task BlankLinesOn_ReportsDCQ0001AsError()
+    {
+        var result = await new ProjectBuilder(fixture)
+            .WithProperty("DotNetCodeQualityBlankLines", "true")
+            .WithSource("Program.cs", CleanProgram)
+            .BuildAsync();
+
+        Assert.NotEqual(0, result.ExitCode);
+        Assert.True(result.HasError("DCQ0001"), result.Output);
+    }
+
+    [Fact]
     public async Task UndocumentedPublicMember_DoesNotReportCS1591()
     {
         var result = await new ProjectBuilder(fixture).WithSource("Program.cs", CleanProgram).BuildAsync();

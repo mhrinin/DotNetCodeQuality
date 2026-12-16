@@ -35,6 +35,7 @@ public sealed class SdkMatrixTests(PackageFixture fixture)
         var result = await new ProjectBuilder(fixture)
             .WithSdkVersion(sdkVersion)
             .WithTargetFramework(targetFramework)
+            .WithProperty("DotNetCodeQualityBlankLines", "true")
             .WithSource("Program.cs", ViolatingProgram)
             .BuildAsync();
 
@@ -42,6 +43,7 @@ public sealed class SdkMatrixTests(PackageFixture fixture)
         Assert.True(result.HasError("S1481"), result.Output);
         Assert.True(result.HasError("IDE0011"), result.Output);
         Assert.True(result.HasError("RS0030"), result.Output);
+        Assert.True(result.HasError("DCQ0001"), result.Output);
         Assert.False(result.Has("CS8032"), result.Output);
     }
 

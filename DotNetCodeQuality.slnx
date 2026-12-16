@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/DotNetCodeQuality/DotNetCodeQuality.csproj" />
+    <Project Path="src/DotNetCodeQuality.Analyzers/DotNetCodeQuality.Analyzers.csproj" />
+    <Project Path="src/DotNetCodeQuality.CodeFixes/DotNetCodeQuality.CodeFixes.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DotNetCodeQuality.Tests/DotNetCodeQuality.Tests.csproj" />

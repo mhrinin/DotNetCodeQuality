@@ -32,12 +32,14 @@ public sealed class PackageTests(PackageFixture fixture)
         Assert.Contains("build/DotNetCodeQuality.targets", entries);
         Assert.Contains("buildTransitive/DotNetCodeQuality.props", entries);
         Assert.Contains("buildMultiTargeting/DotNetCodeQuality.targets", entries);
-        foreach (var file in new[] { "Analysis", "Style", "Sonar", "Profile.App", "Profile.Library", "Profile.Test" })
+        foreach (var file in new[] { "Analysis", "Style", "Sonar", "BlankLines", "Profile.App", "Profile.Library", "Profile.Test" })
         {
             Assert.Contains($"configuration/{file}.globalconfig", entries);
         }
 
         Assert.Contains("configuration/BannedSymbols.txt", entries);
+        Assert.Contains("analyzers/dotnet/cs/DotNetCodeQuality.Analyzers.dll", entries);
+        Assert.Contains("analyzers/dotnet/cs/DotNetCodeQuality.CodeFixes.dll", entries);
     }
 
     [Fact]

@@ -5,6 +5,7 @@
     <DotNetCodeQualitySonar Condition="'$(DotNetCodeQualitySonar)' == ''">true</DotNetCodeQualitySonar>
     <DotNetCodeQualityBannedSymbols Condition="'$(DotNetCodeQualityBannedSymbols)' == ''">true</DotNetCodeQualityBannedSymbols>
     <DotNetCodeQualityStyle Condition="'$(DotNetCodeQualityStyle)' == ''">true</DotNetCodeQualityStyle>
+    <DotNetCodeQualityBlankLines Condition="'$(DotNetCodeQualityBlankLines)' == ''">false</DotNetCodeQualityBlankLines>
     <DotNetCodeQualityMaxMethodLines Condition="'$(DotNetCodeQualityMaxMethodLines)' == ''">100</DotNetCodeQualityMaxMethodLines>
     <DotNetCodeQualityMaxParameters Condition="'$(DotNetCodeQualityMaxParameters)' == ''">10</DotNetCodeQualityMaxParameters>
     <DotNetCodeQualityMaxCognitiveComplexity Condition="'$(DotNetCodeQualityMaxCognitiveComplexity)' == ''">15</DotNetCodeQualityMaxCognitiveComplexity>
@@ -26,6 +27,7 @@
   <ItemGroup>
     <EditorConfigFiles Include="$(DotNetCodeQualityConfigurationDirectory)Analysis.globalconfig" Visible="false" />
     <EditorConfigFiles Include="$(DotNetCodeQualityConfigurationDirectory)Style.globalconfig" Condition="'$(DotNetCodeQualityStyle)' == 'true'" Visible="false" />
+    <EditorConfigFiles Include="$(DotNetCodeQualityConfigurationDirectory)BlankLines.globalconfig" Condition="'$(DotNetCodeQualityBlankLines)' == 'true'" Visible="false" />
     <EditorConfigFiles Include="$(DotNetCodeQualityConfigurationDirectory)Sonar.globalconfig" Condition="'$(DotNetCodeQualitySonar)' == 'true'" Visible="false" />
     <AdditionalFiles Include="$(DotNetCodeQualitySonarLintXml)" Condition="'$(DotNetCodeQualitySonar)' == 'true' and '$(DotNetCodeQualitySonarLintXml)' != ''" Visible="false" />
     <AdditionalFiles Include="$(DotNetCodeQualityConfigurationDirectory)BannedSymbols.txt" Condition="'$(DotNetCodeQualityBannedSymbols)' == 'true'" Visible="false" />

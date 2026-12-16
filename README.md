@@ -52,6 +52,7 @@ Set any of these in a `.csproj` or `Directory.Build.props`.
 | `DotNetCodeQualityMaxNestingDepth` | `3` | S134, nesting of control flow statements |
 | `DotNetCodeQualityBannedSymbols` | `true` | include the starter `BannedSymbols.txt`; your own files are additive |
 | `DotNetCodeQualityStyle` | `true` | include the style rules |
+| `DotNetCodeQualityBlankLines` | `false` | DCQ0001: blank lines around block statements, local functions and groups of declarations and assignments |
 
 Every standard MSBuild property the package sets is guarded, so a value in your project wins. The exception is `TreatWarningsAsErrors`; control it through `DotNetCodeQualityStrict`. Audit settings take effect from the second restore onwards.
 

@@ -36,7 +36,10 @@ public sealed class SdkMatrixTests(PackageFixture fixture)
             .WithSdkVersion(sdkVersion)
             .WithTargetFramework(targetFramework)
             .WithProperty("DotNetCodeQualityBlankLines", "true")
+            .WithProperty("DotNetCodeQualityDuplication", "true")
             .WithSource("Program.cs", ViolatingProgram)
+            .WithSource("First.cs", BuildBehaviourTests.ClassPrintingLines("First"))
+            .WithSource("Second.cs", BuildBehaviourTests.ClassPrintingLines("Second"))
             .BuildAsync();
 
         Assert.NotEqual(0, result.ExitCode);
@@ -44,6 +47,7 @@ public sealed class SdkMatrixTests(PackageFixture fixture)
         Assert.True(result.HasError("IDE0011"), result.Output);
         Assert.True(result.HasError("RS0030"), result.Output);
         Assert.True(result.HasError("DCQ0001"), result.Output);
+        Assert.True(result.HasError("DCQ0002"), result.Output);
         Assert.False(result.Has("CS8032"), result.Output);
     }
 

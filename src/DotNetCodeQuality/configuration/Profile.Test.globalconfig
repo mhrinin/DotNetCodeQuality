@@ -5,3 +5,4 @@ global_level = 101
 dotnet_diagnostic.CA1707.severity = none
 dotnet_diagnostic.CA1861.severity = none
 dotnet_diagnostic.S107.severity = none
+dotnet_diagnostic.DCQ0002.severity = none

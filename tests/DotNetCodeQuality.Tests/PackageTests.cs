@@ -32,7 +32,7 @@ public sealed class PackageTests(PackageFixture fixture)
         Assert.Contains("build/DotNetCodeQuality.targets", entries);
         Assert.Contains("buildTransitive/DotNetCodeQuality.props", entries);
         Assert.Contains("buildMultiTargeting/DotNetCodeQuality.targets", entries);
-        foreach (var file in new[] { "Analysis", "Style", "Sonar", "BlankLines", "Profile.App", "Profile.Library", "Profile.Test" })
+        foreach (var file in new[] { "Analysis", "Style", "Sonar", "BlankLines", "Duplication", "Profile.App", "Profile.Library", "Profile.Test" })
         {
             Assert.Contains($"configuration/{file}.globalconfig", entries);
         }

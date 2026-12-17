@@ -162,6 +162,70 @@ public sealed class BuildBehaviourTests(PackageFixture fixture)
     }
 
     [Fact]
+    public async Task Duplication_OffByDefault()
+    {
+        var result = await DuplicatedProject().BuildAsync();
+
+        Assert.True(result.ExitCode == 0, result.Output);
+        Assert.False(result.Has("DCQ0002"), result.Output);
+    }
+
+    [Fact]
+    public async Task DuplicationOn_ReportsDCQ0002AsErrorNamingTheOriginal()
+    {
+        var result = await DuplicatedProject().WithProperty("DotNetCodeQualityDuplication", "true").BuildAsync();
+
+        Assert.NotEqual(0, result.ExitCode);
+        Assert.True(result.HasError("DCQ0002"), result.Output);
+        Assert.Contains("lines duplicated from First.cs:5; move the shared code to one place", result.Output);
+    }
+
+    [Fact]
+    public async Task MinDuplicateTokens_MovesTheThreshold()
+    {
+        var result = await DuplicatedProject()
+            .WithProperty("DotNetCodeQualityDuplication", "true")
+            .WithProperty("DotNetCodeQualityMinDuplicateTokens", "1000")
+            .BuildAsync();
+
+        Assert.True(result.ExitCode == 0, result.Output);
+        Assert.False(result.Has("DCQ0002"), result.Output);
+    }
+
+    [Fact]
+    public async Task DuplicationOn_ExemptsTestProjects()
+    {
+        var result = await DuplicatedProject()
+            .WithProperty("DotNetCodeQualityDuplication", "true")
+            .WithProperty("DotNetCodeQualityProfile", "Test")
+            .BuildAsync();
+
+        Assert.True(result.ExitCode == 0, result.Output);
+        Assert.False(result.Has("DCQ0002"), result.Output);
+    }
+
+    private ProjectBuilder DuplicatedProject() => new ProjectBuilder(fixture)
+        .AsLibrary()
+        .WithSource("First.cs", ClassPrintingLines("First"))
+        .WithSource("Second.cs", ClassPrintingLines("Second"));
+
+    internal static string ClassPrintingLines(string name)
+    {
+        var statements = string.Join("\n", Enumerable.Range(1, 20).Select(i => $"        System.Console.WriteLine({i});"));
+        return $$"""
+            namespace Sample;
+
+            public static class {{name}}
+            {
+                public static void Print{{name}}()
+                {
+            {{statements}}
+                }
+            }
+            """;
+    }
+
+    [Fact]
     public async Task UndocumentedPublicMember_DoesNotReportCS1591()
     {
         var result = await new ProjectBuilder(fixture).WithSource("Program.cs", CleanProgram).BuildAsync();

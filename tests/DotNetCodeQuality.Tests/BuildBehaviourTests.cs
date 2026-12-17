@@ -234,6 +234,26 @@ public sealed class BuildBehaviourTests(PackageFixture fixture)
     }
 
     [Fact]
+    public async Task PartlyDocumentedParameters_WarnWithoutFailingTheBuild()
+    {
+        const string source = """
+            namespace Sample;
+
+            public static class Calculator
+            {
+                /// <summary>Adds two numbers.</summary>
+                /// <param name="left">The first number.</param>
+                public static int Add(int left, int right) => left + right;
+            }
+            """;
+
+        var result = await new ProjectBuilder(fixture).AsLibrary().WithSource("Calculator.cs", source).BuildAsync();
+
+        Assert.True(result.ExitCode == 0, result.Output);
+        Assert.True(result.HasWarning("CS1573"), result.Output);
+    }
+
+    [Fact]
     public async Task VulnerablePackage_FailsRestoreWhenStrict()
     {
         var result = await new ProjectBuilder(fixture)

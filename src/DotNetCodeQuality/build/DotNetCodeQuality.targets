@@ -22,6 +22,7 @@
   <PropertyGroup Condition="'$(DotNetCodeQualityStrict)' == 'true'">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS1573</WarningsNotAsErrors>
     <WarningsAsErrors>$(WarningsAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsAsErrors>
     <MSBuildWarningsAsErrors>$(MSBuildWarningsAsErrors);NU1901;NU1902;NU1903;NU1904</MSBuildWarningsAsErrors>
   </PropertyGroup>

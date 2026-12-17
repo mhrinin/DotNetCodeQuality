@@ -55,7 +55,7 @@ Without central package management:
 <!-- Directory.Build.props at the repository root -->
 <Project>
   <ItemGroup>
-    <PackageReference Include="DotNetCodeQuality" Version="1.4.0" PrivateAssets="all" />
+    <PackageReference Include="DotNetCodeQuality" Version="1.4.1" PrivateAssets="all" />
   </ItemGroup>
 </Project>
 ```
@@ -69,7 +69,7 @@ With central package management, where a version in `Directory.Build.props` fail
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <GlobalPackageReference Include="DotNetCodeQuality" Version="1.4.0" />
+    <GlobalPackageReference Include="DotNetCodeQuality" Version="1.4.1" />
   </ItemGroup>
 </Project>
 ```

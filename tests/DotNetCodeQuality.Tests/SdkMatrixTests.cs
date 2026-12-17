@@ -25,6 +25,7 @@ public sealed class SdkMatrixTests(PackageFixture fixture)
     [InlineData("8.0.100", "net8.0")]
     [InlineData("9.0.100", "net9.0")]
     [InlineData("10.0.100", "net10.0")]
+    [InlineData("11.0.100", "net11.0")]
     public async Task StrictBuild_FailsOnEverySupportedSdk(string sdkVersion, string targetFramework)
     {
         if (!await SdkIsInstalledAsync(sdkVersion))

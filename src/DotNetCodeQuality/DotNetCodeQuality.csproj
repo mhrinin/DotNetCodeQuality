@@ -8,13 +8,13 @@
     <NoWarn>$(NoWarn);NU5128</NoWarn>
     <PackageId>DotNetCodeQuality</PackageId>
     <Authors>Mykhailo Hrinin</Authors>
-    <Description>Agentic Code Quality for .NET. One PackageReference that makes the build enforce code quality: analyzer defaults, style rules, curated Sonar rules with thresholds, banned APIs, dependency audit and project-type profiles. Warnings are errors by default.</Description>
+    <Description>Agentic Code Quality for .NET. Makes dotnet build enforce code quality in C# projects, so code written by AI coding agents and by people meets the same standard. One PackageReference adds analyzer defaults, style rules, curated Sonar rules with thresholds, banned APIs, duplicate code detection, dependency audit and project-type profiles. Warnings are errors by default.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/mhrinin/DotNetCodeQuality</PackageProjectUrl>
     <RepositoryUrl>https://github.com/mhrinin/DotNetCodeQuality</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>analyzers;code-quality;roslyn;sonar;msbuild;globalconfig;editorconfig;warnings-as-errors;agents</PackageTags>
+    <PackageTags>analyzers;code-quality;roslyn;sonar;msbuild;globalconfig;editorconfig;warnings-as-errors;static-analysis;code-duplication;agents;ai;ai-agents;coding-agents</PackageTags>
     <MinVerTagPrefix>v</MinVerTagPrefix>
   </PropertyGroup>
 
@@ -47,6 +47,7 @@
     <None Include="buildTransitive\**" Pack="true" PackagePath="buildTransitive\" />
     <None Include="buildMultiTargeting\**" Pack="true" PackagePath="buildMultiTargeting\" />
     <None Include="configuration\**" Pack="true" PackagePath="configuration\" />
+    <None Include="package\**" Pack="true" PackagePath="\" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 

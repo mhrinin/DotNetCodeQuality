@@ -12,6 +12,7 @@ public sealed class ProjectBuilder(PackageFixture fixture)
     private string _outputType = "Exe";
     private string _targetFramework = "net10.0";
     private string? _globalJsonSdk;
+    private bool _referencesPackage = true;
 
     public string Directory { get; } = Path.Combine(fixture.WorkRoot, "projects", Guid.NewGuid().ToString("N"));
 
@@ -64,6 +65,13 @@ public sealed class ProjectBuilder(PackageFixture fixture)
         return this;
     }
 
+    public ProjectBuilder WithPackageInstalledBy(string fileName, string content)
+    {
+        _files[fileName] = content;
+        _referencesPackage = false;
+        return this;
+    }
+
     public ProjectBuilder WithSdkVersion(string sdkVersion)
     {
         _globalJsonSdk = sdkVersion;
@@ -112,7 +120,11 @@ public sealed class ProjectBuilder(PackageFixture fixture)
         }
 
         project.Append("  </PropertyGroup>\n  <ItemGroup>\n");
-        project.Append($"    <PackageReference Include=\"DotNetCodeQuality\" Version=\"{PackageFixture.PackageVersion}\" PrivateAssets=\"all\" />\n");
+        if (_referencesPackage)
+        {
+            project.Append($"    <PackageReference Include=\"DotNetCodeQuality\" Version=\"{PackageFixture.PackageVersion}\" PrivateAssets=\"all\" />\n");
+        }
+
         foreach (var (id, version) in _packages)
         {
             project.Append($"    <PackageReference Include=\"{id}\" Version=\"{version}\" />\n");

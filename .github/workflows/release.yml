@@ -24,6 +24,16 @@ jobs:
             9.0.x
             10.0.x
 
+      - name: Check that the README installs the version being released
+        if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          versions=$(grep -oE 'Include="DotNetCodeQuality" Version="[^"]+"' README.md | grep -oE '[0-9][^"]*' | sort -u)
+          if [ "$versions" != "$version" ]; then
+            echo "README.md installs version $versions, but the tag is $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+
       - name: Pack
         run: dotnet pack src/DotNetCodeQuality -c Release -o artifacts
 

@@ -38,6 +38,7 @@ public sealed class PackageTests(PackageFixture fixture)
         }
 
         Assert.Contains("configuration/BannedSymbols.txt", entries);
+        Assert.Contains("AGENTS.md", entries);
         Assert.Contains("analyzers/dotnet/cs/DotNetCodeQuality.Analyzers.dll", entries);
         Assert.Contains("analyzers/dotnet/cs/DotNetCodeQuality.CodeFixes.dll", entries);
     }

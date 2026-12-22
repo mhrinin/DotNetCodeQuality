@@ -93,7 +93,7 @@ This repository uses the DotNetCodeQuality package. Run `dotnet build` before fi
 | Style | braces, expression-bodied members, switch and collection expressions, primary constructors, file-scoped namespaces, `var` when apparent, naming conventions, using hygiene, unused members and parameters |
 | Analysis tuning | rules that fight real codebases are off: CA1716, CA1720, CA1816, CA1826, CA1848, CA1873 |
 | Sonar | 37 SonarAnalyzer.CSharp rules, every other default rule off: size limits (complexity, method and file length, parameters, coupling, inheritance, nesting), dead code, structure, declarations, exceptions, async, logging and a few bug detectors |
-| Duplicate code | DCQ0002: blocks of 100 or more matching tokens over at least 10 lines, reported with the location of the first copy. Off by default, never applied to test projects |
+| Duplicate code | DCQ0002: blocks of 100 or more matching tokens over at least 10 lines, reported with the location of the first copy. Off by default, never applied to test projects. [Examples](https://github.com/mhrinin/DotNetCodeQuality/blob/main/docs/duplicate-code.md) |
 | Banned APIs | `DateTime.Now`, `DateTimeOffset.Now`, `Task.Result`, `Task.Wait()`, `Thread.Sleep` |
 | Profiles | `App` (default), `Test` (detected from Microsoft.NET.Test.Sdk, xunit, NUnit or MSTest; relaxes naming, constant arrays and parameter count), `Library` (adds `ConfigureAwait(false)`; opt in per project) |
 
